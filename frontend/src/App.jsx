@@ -17,16 +17,20 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/predict", {
-  method: "POST",
-  body: formData,
-});
+      const response = await fetch(
+        "https://speaker-recognition-ai.onrender.com/predict",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
-console.log(response);
-console.log(response.status);
+      console.log(response);
+      console.log(response.status);
 
-const data = await response.json();
-console.log(data);
+      const data = await response.json();
+      console.log(data);
+
       setSpeaker(data.predicted_speaker);
     } catch (error) {
       console.error(error);
